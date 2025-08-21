@@ -1,0 +1,14 @@
+00:01:11.150 -> Sizeof char = 1
+00:01:11.150 -> Sizeof int = 2
+00:01:11.194 -> Sizeof long = 4
+00:01:11.194 -> Sizeof float = 4
+00:01:11.231 -> Sizeof double = 4
+00:01:11.231 -> ========================================================================
+00:01:11.330 -> myFocuserPro2 v327 Struct
+00:01:11.330 -> Data Size=41
+00:01:11.364 -> nlocations=24
+00:01:11.364 -> Assuming 
+00:01:11.397 -> 100 focuser writes per session, 
+00:01:11.430 -> 2400.00 sessions or nights of imaging.
+00:01:11.463 -> If imaging evernight, then focuser should last approx (years) 6.58
+00:01:11.530 -> If imaging once a week, then focuser should last approx (years) 46.15

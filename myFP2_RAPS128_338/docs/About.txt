@@ -1,0 +1,20 @@
+Features of RAPS 128
+
+    THB6128 chip
+    Motor voltage 10 – 25V
+    Motor current 0 to 2.2 A adjustable via potentiometer (V-REF)
+    Motor decay adjustable via potentiometer (Decay)
+    Sleep and Boost Mode
+    Logic voltage is generated from the motor voltage
+    Up to 128 micro steps possible 
+    Short Circuit Shutdown
+    Pre-installed heat sink
+    The size corresponds to the popular Pololu drivers and the pinout is compatible
+    Max 1/128 micro stepping
+    
+CAUTION: Inverted activation signal Enable = HIGH (at Pololu drivers enable = LOW, invert in firmware!)
+
+
+http://www.ebay.com/itm/RAPS128-stepper-driver-1-128-Microstepping-for-3D-printer-reprap-/281790122422?hash=item419c0009b6:g:iz0AAOSwHnFV5~oV
+USD14 + 3USD S&H
+

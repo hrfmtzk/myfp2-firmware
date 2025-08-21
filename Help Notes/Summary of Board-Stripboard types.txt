@@ -1,0 +1,129 @@
+//-----------------------------------------------------------------------
+// STRIP BOARDS
+// https://sourceforge.net/projects/arduinoascomfocuserpro2diy/files/STRIPBOARDS/
+//-----------------------------------------------------------------------
+
+M  = Minimal LED's, Buzzer, no pushbuttons, no temperature probe, no display, no home position switch
+MT = Minimal + Temperature probe
+F  = All options available
+
+Rotary Encoder 	If using a rotary encoder, a Home Position Switch is NOT available
+
+
+HOME MADE PCB
+DIY PCB DRV8825_HW203_OLED_RE_REV4
+https://sourceforge.net/projects/arduinoascomfocuserpro2diy/files/STRIPBOARDS/DIY%20PCB%20DRV8825_HW203_OLED_RE_REV4/
+
+DIY Eagle PCB by Andre Mesquita DRV8825
+https://sourceforge.net/projects/arduinoascomfocuserpro2diy/files/STRIPBOARDS/DIY%20Eagle%20PCB%20by%20Andre%20Mesquita/
+
+Xavier PCB DRV8825_HW203 [Eagle]
+https://sourceforge.net/projects/arduinoascomfocuserpro2diy/files/STRIPBOARDS/Xavier%20PCB
+
+Franck myFP2-DRV8825-Small-PCB
+https://sourceforge.net/projects/arduinoascomfocuserpro2diy/files/STRIPBOARDS/Franck%20myFP2-DRV8825-Small-PCB
+
+Michel Moriniaux myFP2-DRV8825_HW203
+https://sourceforge.net/projects/arduinoascomfocuserpro2diy/files/STRIPBOARDS/Michel%20Moriniaux%20DRV8825-HW203/
+
+myFP2 ST-L6470 driver board Joe Bauer
+https://sourceforge.net/projects/arduinoascomfocuserpro2diy/files/STRIPBOARDS/myFP2%20ST-L6470%20driver%20board%20Joe%20Bauer/
+
+
+STRIPBOARDS
+A4998
+	MT 
+https://sourceforge.net/projects/arduinoascomfocuserpro2diy/files/STRIPBOARDS/A4998/
+
+
+Adafruit MotorShield V2
+	MT, BLUETOOTH, NO HOME POSITION SWITCH
+https://sourceforge.net/projects/arduinoascomfocuserpro2diy/files/STRIPBOARDS/Adafruit%20MotorShield%20V2/
+
+
+DRV8825 EASYDRIVER Rotary Encoder
+	FULL + Rotary Encoder, NO HOME POSITION SWITCH
+	Display OLED, LCD, Temperature Probe, LED's, Buzzer, Rotary Encoder, 
+	DRV8825 or EASYDRIVER
+https://sourceforge.net/projects/arduinoascomfocuserpro2diy/files/STRIPBOARDS/DRV8825%20EASYDRIVER%20Rotary%20Encoder/
+
+
+DRV8825 UTFT2_2 V2
+	FULL + UTFT 2.2" SPI ILI9341 320x240, NO HOME POSITION SWITCH
+	Temperature Probe, LED's, Buzzer, DRV8825
+	Discontinued
+https://sourceforge.net/projects/arduinoascomfocuserpro2diy/files/STRIPBOARDS/DRV8825%20UTFT2_2%20V2/
+
+
+DRV8825_HW203_M
+DRV8825_HW203_MT
+DRV8825_HW203_F
+	NO HOME POSITION SWITCH
+DRV8825_HW203_FIR
+	Infra-Red Remote, NO HOME POSITION SWITCH
+DRV8825HW203_RE
+	FULL + Rotary Encoder, NO HOME POSITION SWITCH
+DRV8825HW203_TFT2_2
+	Discontinued
+https://sourceforge.net/projects/arduinoascomfocuserpro2diy/files/STRIPBOARDS/DRV8825_HW203/
+
+
+EASYDRIVER_HW203_M
+EASYDRIVER_HW203_F
+	NO HOME POSITION SWITCH
+https://sourceforge.net/projects/arduinoascomfocuserpro2diy/files/STRIPBOARDS/EASYDRIVER_HW203/
+
+
+L293D SHIELD AND UNO_M
+L293D SHIELD AND UNO_MT
+L293D SHIELD AND UNO_F
+	NO HOME POSITION SWITCH
+https://sourceforge.net/projects/arduinoascomfocuserpro2diy/files/STRIPBOARDS/L293D%20SHIELD%20AND%20UNO/
+
+
+L293DMINI_M
+L293DMINI_MT
+L293DMINI_F
+	NO HOME POSITION SWITCH
+https://sourceforge.net/projects/arduinoascomfocuserpro2diy/files/STRIPBOARDS/L293DMINI/
+
+
+L298N_M
+L298N_MT
+L298N_F
+	NO HOME POSITION SWITCH
+https://sourceforge.net/projects/arduinoascomfocuserpro2diy/files/STRIPBOARDS/L298N/
+
+
+L9110SMINI_M
+L9110SMINI_MT
+L9110SMINI_F
+	NO HOME POSITION SWITCH
+https://sourceforge.net/projects/arduinoascomfocuserpro2diy/files/STRIPBOARDS/L9110S/
+
+
+RAPS128
+Use DRV8825_HW203 layout, replace drv8825 with RAPS128
+
+
+ST6128_M
+ST6128_MT
+ST6128_F
+	NO HOME POSITION SWITCH
+https://sourceforge.net/projects/arduinoascomfocuserpro2diy/files/STRIPBOARDS/ST6128/
+
+
+TB6612FNG_M
+TB6612FNG_MT
+TB6612FNG_F
+	NO HOME POSITION SWITCH
+https://sourceforge.net/projects/arduinoascomfocuserpro2diy/files/STRIPBOARDS/TB6612FNG/
+
+
+ULN2003_M
+ULN2003_MT
+ULN2003_F
+	NO HOME POSITION SWITCH
+https://sourceforge.net/projects/arduinoascomfocuserpro2diy/files/STRIPBOARDS/ULN2003/
+
+

@@ -1,0 +1,26 @@
+Choices for "remote" control
+
+ASCOM
+ASCOMPAD with joystick or game controller
+Android phone via bluetooth
+Bluetooth
+
+
+
+brownrb
+brownrb - 19 hours ago
+
+You could use this same technique with myfp2 - I have done this with a logitech game hand controller
+
+https://www.youtube.com/watch?v=l8_xCujBXg8
+
+Other options include 
+	- infra-red remote
+	- rotary encoder
+	- keypad 4x4
+	- Nextion touch display. 
+
+All of these options will work and play nicely with ASCOM.
+
+New windows app mydp2w
+has shortcut keys for moving focuser

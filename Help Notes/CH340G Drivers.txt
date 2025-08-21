@@ -1,0 +1,29 @@
+DRIVER FOR CH340G NANO CHIPS WIN11
+I have included the driver in the firmware zip file, located in the folder CH340G Driver.
+
+
+NOTE: Nov 2023
+There are reported issues with the latest ch340G drivers in the links below.
+
+
+WHEN SHOULD I INSTALL THE CH340G DRIVER
+Install the Arduino IDE.
+Connect the Nano chip using a USB cable.
+After a few secpnds the Arduino IDE should detect the Nano chip, which will show in the Arduino Tools Board setting,
+
+If the IDE does not recognise the Serial Port when the Nano chip is connected via USB, then exit the Arduino IDE application. Next, install the CH340G using the Setup program.
+
+
+DRIVER URL
+http://www.wch-ic.com/products/CH340.html 
+
+scroll down to bottom of page where the drivers are located and click on CH341SER.EXE
+then click the blue DOWNLOAD bar to get the drivers. After download, run the file CH341SER.EXE to install the drivers
+
+DRIVER FOR CH340G NANO CHIPS LINUX
+http://www.wch-ic.com/downloads/CH341SER_LINUX_ZIP.html
+
+DRIVER FOR CH340G NANO CHIPS MAC
+http://www.wch-ic.com/downloads/CH34XSER_MAC_ZIP.html
+or
+http://www.wch-ic.com/downloads/CH341SER_MAC_ZIP.html

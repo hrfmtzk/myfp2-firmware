@@ -1,0 +1,154 @@
+Display Menus for myFocuserPro2
+03 September 2020
+
+LCD 1602 [16characterx2lines]
+Lcd page 1
+POS=
+TAR=
+
+Lcd Page 2
+CoilPwr=0 | 1
+RevDir =0 | 1
+
+Lcd Page 3
+Temp   =
+MaxStep=
+
+Lcd Page 4
+Speed   =0 | 1 | 2
+StepMode=
+
+Lcd Page 5
+TempComp=0 | 1
+TempMode=Celsius | Fahren
+
+Lcd Page 6
+BLIN=0 | 1 #steps
+BLOT=0 | 1 #steps
+
+
+------------------------------------------------------
+LCD 1604 [16characterx4lines]
+Lcd page 1
+POS=
+TAR=
+CPwr=	RDir=
+MSpd=	StepM=
+
+Lcd Page 2
+Temp    =
+TempCoff=
+TempComp=0 | 1
+TempMode=Celsius | Fahren
+
+Lcd Page 3
+MaxStep =
+BLIN=0 | 1 #steps
+BLOT=0 | 1 #steps
+
+
+------------------------------------------------------
+LCD 2004 [20characterx2lines]
+Lcd page 1
+POS=
+TAR=
+CPwr=	RDir=
+Temp=
+
+Lcd page 2
+MSpd    =0 | 1 | 2
+TempCoff=
+TComp   = 0 | 1
+Tmode   =Celsius | Fahren
+
+Lcd Page 3
+MStep=
+BLIN =0 | 1 #steps
+BLOUT=0 | 1 #steps
+
+------------------------------------------------------
+OLED [16characterx8lines]
+Oled page 1
+Position= 
+Target  = 
+Coil.Pwr=0 | 1
+Rev.Dir =0 | 1 
+StepMode= 
+Temp    = 
+MotorSpd=0 | 1 | 2
+MaxSteps= 
+
+Oled page 2
+TComp Steps = 
+TComp State = 0 | 1
+TComp Dir   = 0 | 1
+Backlash In = 0 | 1
+Backlash Out= 0 | 1
+Backlash In#= 
+Backlash Ou#= 
+Serial Mode | Bluetooth Mode
+
+
+------------------------------------------------------
+NOKIA
+Nokia page 1
+Posn= 
+Targ= 
+CPwr= Y | N
+RDir= Y | N
+Temp= 
+MSpd= Slow | Med | Fast
+
+Nokia page 2
+StepMd= Full | 1/2 | 
+StepSi= 
+Maxpos=
+TComp =Yes | No
+TCoeff= 
+
+Nokia page 3
+BLIn = 0 | 1
+BLOut= 0 | 1
+BLIn#= 
+BLOu#= 
+
+
+------------------------------------------------------
+UTFT
+Utft page 1
+CURRENT POSITION  = 
+TARGET POSITION   = 
+COIL POWER        = 
+STEP MODE         = FULL | 1/2 | 1/4 | 1/8 | 1/16 | 1/32
+TEMPERATURE       = 
+MOTOR SPEED       = SLOW | MEDIUM | FAST
+MAX STEPS         = 
+
+Utft page 2
+BACKLASHIN   = 0 | 1
+BACKLASHOUT  = 0 | 1
+BACKLASHIN#  = 
+BACKLASHOUT# = 
+TEMPCOMPENSA = 0 | 1
+TEMPCOEFFIC  = 
+
+------------------------------------------------------
+TFT
+Tft page 1
+myFocuserPro2
+CurrentPos= 
+Target Pos= 
+MaxSteps  = 
+CoilPwr   = ON | OFF
+Reverse   = ON | OFF
+Stepmode  = FULL | 1/2 | 1/4 | 1/8 | 1/16 | 1/32
+MotorSpd  = Slow | Medium | Fast
+
+Tft page 2
+BACKLASHIN   = 0 | 1
+BACKLASHOUT  = 0 | 1
+BACKLASHIN#  = 
+BACKLASHOUT# = 
+TEMPCOMPENSA = 0 | 1
+TEMPCOEFFIC  = 
+

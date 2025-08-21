@@ -1,0 +1,17 @@
+The motor is moved by Timer1.
+This movement uses the TimerOne library.
+
+Please note that there are some versions of the TimeOne library THAT DOES NOT WORK, hence the motor does not move.
+
+There is a folder named "Libraries_To_Install" when the firmware zip file is extracted. Within that folder there is a sub-folder named TimerOne and has version=1.1.1 (from the library.properties file).
+
+This version 1.1.1 does work.
+
+If you encounter this issue of the motor not moving, please delete the existing library from Arduino, then add the 1.1.1 version.
+
+WARNING
+When using Arduino IDE v2.x.x at startup it often shows a warning when loading about the Libraries being out of date.
+
+If you click on that warning, then Arduino will update any library it deems to have a new version, including TimeOne
+
+That means that the Arduino IDE will over-write the 1.1.1 version with a newer one, which if it has this issue of not womving the motor correctly, then the next time you update the firmare or program the (or another) controller the updated library TimeOne is used and then the Controller may suddenly stop moving the motor.

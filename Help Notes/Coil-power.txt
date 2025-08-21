@@ -1,0 +1,41 @@
+Coil power
+A user has the option to turn coil power ON or OFF.
+
+If a user sets it to ON, then coil power is always on, even after a move.
+
+if a user sets it to OFF, then this is what happens - when a move is needed, the coil power is turned ON and when the move has finished, coil power is turned off
+
+Reading from the PDF, users who configure their stepper motor for "micro-stepping" suffer from a loss of torque (the ability to move the motor) and a loss of "holding torque" the ability to hold the focuser in a "micro-step".
+
+Micro-stepping requires coil power ON in order to work. If a user sets microstep on, for example a step mode of 1:4 then the stepper motor can only hold that position if coil power is ON, the moment coil power is turned off the stepper motor will "flip" to either the last full step or the next full step - in other words that "flip" (due to the magnets in the motor) causes the position to change.
+
+For 1:4 that means the following steps are
+0 full step
+1 
+2
+3
+4 full step
+5
+6
+7
+8 full step
+with 1,2,3,5,6,7 being the microsteps
+
+So - if the stepper motor starts at position 0, and then a move to position 6 occurs, the stepper is microstepped to position 6. The moment coil power turns off the stepper motor will flip to either 4 or 8. So you have either lost or gained a few positions. And the more the motor is moved, more positions (where the focuser thinks it is, not where it actually is) are lost, and you quickly have the position being invalid. After a week or so it can get much worse. 
+
+You can notice this effect over time. If nothing has changed in your imaging train, you recall that a few weeks ago your position for best focus was around 2780, but lately it seems to be around 2840 (or 2720). A few weeks later it has changed again and the more the motor moves, auto-focusing etc, each night, the position of best focus keeps moving.
+
+Keeping the question of backlash aside for the moment, the position "drift" of best focus position can be caused by two things. First, what is outlined above in terms of the loss in steps attributed to coil power OFF and micro-stepping. 
+
+Fix: 	
+Use coil power ON when micro-stepping
+If stepper motor gets hot, check if stepper motor current is too high
+If using a stepper motor rated at lower voltage than 12V, change to a 12V stepper motor
+If the stepper motor has a high current rating (greater than 400mA) then change the stepper motor to a lower current rating
+Explore the possibility of using gears to reduce the requirement to micro-step the stepper motor. Remember that full torque is only available when full-stepping is used.
+
+The other reason for the "drift" is slippage in the focusing train
+This often occurs when there is not enough torque to hold the motor in position and the focusing train moves (expecially when the telescope is pointed towards or near the Zenith) due to weight, and is more common on crayford focusers.
+
+Having owned both Crayford AND rack and pinion focusers I had no issues using a rack and pinion focuser. I will clarify that by outlining my early days of focusing. I did have a very good refractor with a high quality rack and pinion focuser. I purchased a stepper based focus motor solution, but it was not up to the task and whenever the telescope got closer to the Zenith the slippage was obvious. I was so concerned I even used a wire cable between the telescope and optics train to prevent the optical train from falling out. After several weeks of back and forth with the manufacturer, I was given an opportunity to try their "heavy-motor" package which did not resolve the issue. That is how and why the myFocuser projects started. My slippage issue disappeared after fitting a myFocuserPro controller and PG27 geared motor (running at full steps). 
+

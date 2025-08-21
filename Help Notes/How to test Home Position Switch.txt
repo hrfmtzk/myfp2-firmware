@@ -1,0 +1,23 @@
+The HPSW needs a pullup resistor R5 (100K to 470K) to 5V in order to work. Did you fit this on the PCB
+
+The easy way to test is
+Start Arduino IDE
+Open up the serial port monitor
+set speed to 9600, no line feed
+in the top text line, type
+:50#
+and click send
+the response should be l1#
+The 1 indicates it is enabled in firmware - if 0 then hpsw is not enabled in firmware
+
+If the value is a 1 to the :50# call, then
+in the top text line, type
+:63#
+and click send
+the response should be H1#
+
+then close the switch,
+in the top text line, type
+:63#
+and click send
+the response should be H0#

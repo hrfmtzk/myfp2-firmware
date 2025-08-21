@@ -1,0 +1,332 @@
+PUSH BUTTON CODE myFP2 July 2024
+(c) Robert Brown, 2024, All rights reserved.
+
+Buttons for IN and OUT share the same hardware pin
+The two buttons give a number of different values
+  No buttons pressed
+  In button pressed
+  Out button pressed
+  In and Out buttons pressed at the same time
+
+The value that is read from the pin depends on the correct hardware components in place, which are
+  R1, R2, R3 1.2KΩ resistors, 5%
+  R4 1MΩ
+
+If these resistor values are not used, then the value read from the Push Button Pin will be different and the code will not work.
+
+I cannot stress how important it is that correct components are used when building the focuser.
+
+Below is a summary of how the PB code has been written and how the values were determined.
+
+
+Run pushbuttons test program
+Found in the firmware zip file, folder Tests/PushButtons
+
+
+START
+open serial monitor
+turn off autoscroll
+set speed to 9600
+
+
+IN BUTTON
+hold down IN button, do not release
+In Serial Monitor click Clear output
+Capture about 5s
+Release IN Button
+
+Serial window looks a bit like
+  *Hint you can copy from the serial window then paste into a text file
+    Click inside the serial window
+    use CTRL+A to copy all
+    use CTRL+C to paste the contents into a text file
+
+20:57:37.698 -> Starting catch samples
+20:57:37.979 -> total : 3474
+20:57:37.979 -> Average sample = 694
+20:57:37.979 -> Lowest sample = 694
+20:57:37.979 -> highest sample = 695
+20:57:38.972 -> Starting catch samples
+20:57:39.208 -> total : 3488
+20:57:39.208 -> Average sample = 697
+20:57:39.255 -> Lowest sample = 696
+20:57:39.255 -> highest sample = 700
+20:57:40.248 -> Starting catch samples
+20:57:40.482 -> total : 3488
+20:57:40.482 -> Average sample = 697
+20:57:40.529 -> Lowest sample = 697
+20:57:40.529 -> highest sample = 698
+20:57:41.518 -> Starting catch samples
+20:57:41.755 -> total : 3679
+20:57:41.755 -> Average sample = 735
+20:57:41.802 -> Lowest sample = 705
+20:57:41.802 -> highest sample = 746
+20:57:42.791 -> Starting catch samples
+20:57:43.025 -> total : 3490
+20:57:43.025 -> Average sample = 698
+20:57:43.072 -> Lowest sample = 698
+20:57:43.072 -> highest sample = 698
+20:57:44.017 -> Starting catch samples
+20:57:44.300 -> total : 3504
+20:57:44.300 -> Average sample = 700
+20:57:44.348 -> Lowest sample = 699
+20:57:44.348 -> highest sample = 703
+20:57:45.319 -> Starting catch samples	.. outlier, button released
+20:57:45.555 -> total : 4930
+20:57:45.555 -> Average sample = 986
+20:57:45.603 -> Lowest sample = 985
+20:57:45.603 -> highest sample = 987
+20:57:46.589 -> Starting catch samples	.. outlier, button released
+20:57:46.817 -> total : 4935
+20:57:46.817 -> Average sample = 987
+20:57:46.864 -> Lowest sample = 987
+20:57:46.864 -> highest sample = 987
+
+Look for the lowest and highest "total" values, avoid those values that are marketedly different from the majority. In the above a total of 4935 and 4930 are different from the majority so those values are excluded from the calculations.
+
+So looking at the "total : xxxx" lines I get Lowest which is 3474 and the higher total is around 3679 (exclude outliers).
+
+Save the boundaries (Total low and high) for the IN button.
+
+
+NEXT, we repeat the same exercise, but this time for the OUT button
+
+Out Button
+hold down OUT button, do not release
+In Serial Monitor click Clear output
+Capture about 5s
+Release OUT Button
+
+Serial window looks a bit like
+*Hint you can copy paste into a text file
+
+20:55:24.484 -> Starting catch samples
+20:55:24.721 -> total : 1824
+20:55:24.721 -> Average sample = 364
+20:55:24.768 -> Lowest sample = 364
+20:55:24.768 -> highest sample = 366
+20:55:25.758 -> Starting catch samples
+20:55:25.994 -> total : 1821
+20:55:25.994 -> Average sample = 364
+20:55:26.042 -> Lowest sample = 364
+20:55:26.042 -> highest sample = 365
+20:55:27.031 -> Starting catch samples
+20:55:27.267 -> total : 1820
+20:55:27.267 -> Average sample = 364
+20:55:27.314 -> Lowest sample = 364
+20:55:27.314 -> highest sample = 364
+20:55:28.262 -> Starting catch samples
+20:55:28.544 -> total : 1820
+20:55:28.544 -> Average sample = 364
+20:55:28.591 -> Lowest sample = 364
+20:55:28.591 -> highest sample = 364
+20:55:29.532 -> Starting catch samples
+20:55:29.813 -> total : 1820
+20:55:29.813 -> Average sample = 364
+20:55:29.860 -> Lowest sample = 364
+20:55:29.860 -> highest sample = 364
+
+20:55:30.802 -> Starting catch samples	.. outlier, button released
+20:55:31.084 -> total : 4934
+20:55:31.084 -> Average sample = 986
+20:55:31.131 -> Lowest sample = 986
+20:55:31.131 -> highest sample = 987
+
+20:55:32.075 -> Starting catch samples	.. outlier, button released
+20:55:32.356 -> total : 4936
+20:55:32.356 -> Average sample = 987
+20:55:32.403 -> Lowest sample = 987
+20:55:32.403 -> highest sample = 988
+
+Look for the lowest and highest total values
+Lowest 1820
+Highest around 1824
+and save the low total and high total for the OUT button.
+
+
+NEXT
+BOTH Buttons Pressed
+In Serial Monitor click Clear output
+Capture about 5s
+
+Serial window looks a bit like
+*Hint you can copy paste into a text file
+
+21:04:04.672 -> Starting catch samples
+21:04:04.953 -> total : 2522
+21:04:04.953 -> Average sample = 504
+21:04:04.953 -> Lowest sample = 473
+21:04:04.953 -> highest sample = 515
+21:04:05.938 -> Starting catch samples
+21:04:06.221 -> total : 2493
+21:04:06.221 -> Average sample = 498
+21:04:06.221 -> Lowest sample = 466
+21:04:06.221 -> highest sample = 527
+21:04:07.192 -> Starting catch samples
+21:04:07.466 -> total : 2320
+21:04:07.466 -> Average sample = 464
+21:04:07.513 -> Lowest sample = 444
+21:04:07.513 -> highest sample = 485
+21:04:08.491 -> Starting catch samples
+21:04:08.718 -> total : 2393
+21:04:08.718 -> Average sample = 478
+21:04:08.765 -> Lowest sample = 476
+21:04:08.765 -> highest sample = 485
+21:04:09.747 -> Starting catch samples
+21:04:10.015 -> total : 2392
+21:04:10.015 -> Average sample = 478
+21:04:10.062 -> Lowest sample = 475
+21:04:10.062 -> highest sample = 483
+21:04:11.024 -> Starting catch samples
+21:04:11.262 -> total : 2379
+21:04:11.262 -> Average sample = 475
+21:04:11.309 -> Lowest sample = 464
+21:04:11.309 -> highest sample = 485
+21:04:12.266 -> Starting catch samples
+21:04:12.549 -> total : 2331
+21:04:12.549 -> Average sample = 466
+21:04:12.596 -> Lowest sample = 462
+21:04:12.596 -> highest sample = 470
+21:04:13.564 -> Starting catch samples
+21:04:13.817 -> total : 2474
+21:04:13.817 -> Average sample = 494
+21:04:13.864 -> Lowest sample = 493
+21:04:13.864 -> highest sample = 496
+both buttons released
+21:04:14.829 -> Starting catch samples	.. outlier, button released
+21:04:15.064 -> total : 4929
+21:04:15.064 -> Average sample = 985
+21:04:15.111 -> Lowest sample = 985
+21:04:15.111 -> highest sample = 986
+
+Look for the lowest and highest total values
+Lowest 2331
+Highest around 2522
+and save the low total and high total for the BOTH buttons.
+
+
+NEXT
+no buttons
+DO NOT PRESS ANY BUTTONS
+In Serial Monitor click Clear output
+Capture about 5s
+
+Serial window looks a bit like
+*Hint you can copy paste into a text file
+
+20:52:57.293 -> Starting catch samples
+20:52:57.576 -> total : 4917
+20:52:57.576 -> Average sample = 983
+20:52:57.576 -> Lowest sample = 983
+20:52:57.576 -> highest sample = 984
+20:52:58.564 -> Starting catch samples
+20:52:58.845 -> total : 4920
+20:52:58.845 -> Average sample = 984
+20:52:58.845 -> Lowest sample = 984
+20:52:58.845 -> highest sample = 984
+20:52:59.835 -> Starting catch samples
+20:53:00.069 -> total : 4920
+20:53:00.069 -> Average sample = 984
+20:53:00.116 -> Lowest sample = 984
+20:53:00.116 -> highest sample = 984
+20:53:01.106 -> Starting catch samples
+20:53:01.342 -> total : 4920
+20:53:01.342 -> Average sample = 984
+20:53:01.389 -> Lowest sample = 984
+20:53:01.389 -> highest sample = 984
+20:53:02.382 -> Starting catch samples
+20:53:02.616 -> total : 4921
+20:53:02.616 -> Average sample = 984
+20:53:02.663 -> Lowest sample = 984
+20:53:02.663 -> highest sample = 985
+20:53:03.650 -> Starting catch samples
+20:53:03.885 -> total : 4920
+20:53:03.885 -> Average sample = 984
+20:53:03.931 -> Lowest sample = 984
+20:53:03.931 -> highest sample = 984
+20:53:04.920 -> Starting catch samples
+20:53:05.156 -> total : 4921
+20:53:05.156 -> Average sample = 984
+20:53:05.203 -> Lowest sample = 984
+20:53:05.203 -> highest sample = 985
+
+Look for the lowest and highest total values
+Lowest 4197
+Highest around 4921
+
+
+SUMMARY
+This table lists the totals (low-high) for each button combinations
+
+OUT Btn     Both Btns    IN Btn      No Btn
+1820-1824   2331-2522    3474-3679   4179-4921
+
+
+Now determine boundaries (about 100 either side) for each combination, first the IN button.
+Low  3474
+High 3679
+Create new bpundaries - Subtract/Add to allow for small changes
+Low  3474 >> 3300
+High 3679 >> 3800
+
+
+And apply to the other combinations, the range table looks like
+0000 - 1719 	Ignore
+1720 - 1920	  OUT
+1921 - 2199 	Ignore
+2200 - 2700	  BOTH
+2701 - 3299	  Ignore
+3300 - 3800	  IN
+3801+ ---	Ignore
+and ignore any values not within that range, Next, recode the push button tests and replace the existing range boundaries with your updated ranges
+ 
+
+NOW REWRITE PUSHBUTTON CODE
+
+// -----------------------------------------------------------------------
+// READ PUSH BUTTONS
+// -----------------------------------------------------------------------
+btnval readpushbuttons(void) {
+#if defined(PUSHBUTTONS)
+  static int sampletable[5]; // 0, 1, 2, 3, 4
+  static int pbtotal;
+  static int pbval;
+  digitalWrite(PBSWITCHESPIN, HIGH);
+  delay(5);
+  pbtotal = 0;
+  for (int sample=0; sample < 5; sample++)
+  {
+    delay(5);
+    pbval = analogRead(A0);
+    sampletable[sample] = pbval;   
+    pbtotal += pbval;
+  }
+
+  //0000 - 1719 Ignore
+  //1720 - 1920 OUT
+  //1921 - 2199 Ignore
+  //2200 - 2700 BOTH
+  //2701 - 3299 Ignore
+  //3300 - 3800 IN
+  //3801+ --- Ignore
+
+  if (pbtotal > 1720 && pbtotal < 1920) {
+    // sw1 ON and SW2 OFF
+    //Serial.println("updatepushbuttons IN:");
+    return Inbtn;
+  } else if (pbtotal > 2200 && pbtotal < 2700) {
+    // sw1 ON and sw2 ON
+    //Serial.println("updatepushbuttons ZERO:");
+    return Bothbtn;
+  } else if (pbtotal > 3300 && pbtotal < 3800) {
+    // sw2 ON and SW1 OFF
+    // Serial.println("updatepushbuttons OUT:");
+    return Outbtn;
+  }
+#endif
+  // for any other value do nothing
+  return Nobtn;
+}
+
+
+

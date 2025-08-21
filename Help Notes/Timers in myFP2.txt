@@ -1,0 +1,141 @@
+Arduino is using all three timers in ATMega328. 
+-----------------------------------------------
+
+
+Timers Timer0 and Timer2 are used for PWM output on pins 3, 9, 10, 11
+Pins 9,10 are used by Rotatry Encoder AND Infra-red remote 
+(hence they are mutually exclusive)
+
+
+-----------------------------------------------
+Timer 0
+-----------------------------------------------
+
+
+-----------------------------------------------
+Timer 1
+-----------------------------------------------
+Timer1 (16 bits) is used for functions like delay() and millis() and for PWM output on pins 5 and 6.
+
+Used by
+ - Moving the stepper motor
+ - Library IRRemote uses Timer1 on Uno/Nano pin D9, BUT myIRRemote library uses Timer2
+
+Timer1 Library  https://github.com/PaulStoffregen/TimerOne
+	or another library https://github.com/khoih-prog/TimerInterrupt
+
+myBoards.cpp
+
+#include <TimerOne.h>
+void timer_stepmotor() {
+  if (fcurrentposition == ftargetposition)  // must come first else cannot halt
+  {
+    driverboard->stop_motortimer();
+    DebugPrint("MAS013");
+    MainStateMachine = State_MoveEnded;
+    DebugPrint("MAS010");
+  } else {
+    // focuser not finished the move yet
+    (movedirection == MOVINGIN) ? MotorStepAntiClockwise() : MotorStepClockwise();
+    (movedirection == MOVINGIN) ? fcurrentposition-- : fcurrentposition++;
+    // no need for validation as target has already been validated before move
+
+#if defined(HOMEPOSITIONSWITCH)
+    // if moving in. check if hpsw closed or position = 0
+    if (movedirection == MOVINGIN) {
+      // if switch state = CLOSED and position >= 0
+      // need to back OUT a little till switch opens and then set position to 0
+      hpswstate = driverboard->get_hpsw();
+      if ((hpswstate == true) && (fcurrentposition >= 0)) {
+        driverboard->stop_motortimer();
+        // not needed isMoving = 1;
+        fcurrentposition = ftargetposition = 0;
+        MainStateMachine = State_SetHomePosition;
+        DebugPrintln("MAS014");
+        HPSWDebugPrintln("hpswstate=closed, pos >= 0");
+      }
+      // else if switchstate = OPEN and Position = 0
+      // need to move IN a little till switch CLOSES then
+      else if ((hpswstate == false) && (fcurrentposition == 0)) {
+        driverboard->stop_motortimer();
+        // not needed isMoving = 1;
+        fcurrentposition = ftargetposition = 0;
+        MainStateMachine = State_FindHomePosition;
+        DebugPrintln("MAS015");
+        HPSWDebugPrintln("HPSW=Open, position=0");
+        HPSWDebugPrintln("State -> State_FindHomePosition");
+      }
+    }   // if (movedirection == MOVINGIN)
+#endif  // home position switch
+  }
+}
+
+
+//-----------------------------------------------------------------------
+// INITIALISE MOTOR TIMER
+//-----------------------------------------------------------------------
+void DriverBoard::init_motortimer(void) {
+  Timer1.initialize();
+  Timer1.attachInterrupt(timer_stepmotor);
+  set_motortimerstate(false);
+}
+
+
+//-----------------------------------------------------------------------
+// ENABLE MOTOR TIMER, STEPPER STARTS MOVING
+//-----------------------------------------------------------------------
+void DriverBoard::start_motortimer(void) {
+  set_motortimerstate(true);
+}
+
+
+//-----------------------------------------------------------------------
+// STOP MOTOR TIMER, STEPPER STOPS MOVING
+//-----------------------------------------------------------------------
+void DriverBoard::stop_motortimer(void) {
+  set_motortimerstate(false);
+}
+
+
+//-----------------------------------------------------------------------
+// GET MOTOR TIMER STATE
+//-----------------------------------------------------------------------
+bool DriverBoard::get_motortimerstate(void) {
+  return _motortimer_state;
+}
+
+
+//-----------------------------------------------------------------------
+// SET STATE OF MOTOR TIMER
+//-----------------------------------------------------------------------
+void DriverBoard::set_motortimerstate(bool state) {
+  if (state == false) {
+    Timer1.setPeriod(get_motortimerinterval());
+    Timer1.stop();
+    _motortimer_state = false;
+    DebugPrintln("BRD005");
+  } else {
+    Timer1.setPeriod(get_motortimerinterval());
+    Timer1.start();
+    _motortimer_state = true;
+  }
+}
+
+
+
+-----------------------------------------------
+Timer 2
+-----------------------------------------------
+Used by
+- myRotaryEncoder library - Rotary Encoder uses Timer2 D9/D10
+  - hard coded in myQuadrature.cpp
+- myIRRemote library - Infrared Remote uses D9
+  - see myRemote1int1.h 
+    #else
+    //#define IR_USE_TIMER1   // tx = pin 9
+    #define IR_USE_TIMER2     // tx = pin 3
+
+
+
+
+
