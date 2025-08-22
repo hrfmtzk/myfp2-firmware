@@ -205,14 +205,16 @@ bool DriverBoard::get_motortimerstate(void) {
 //-----------------------------------------------------------------------
 void DriverBoard::set_motortimerstate(bool state) {
   if (state == false) {
-    Timer1.setPeriod(get_motortimerinterval());
     Timer1.stop();
+    Timer1.detachInterrupt();
     _motortimerstate = false;
-    DebugPrintln("BRD005");
+    DebugPrintln("BRD005 (stopped)");
   } else {
     Timer1.setPeriod(get_motortimerinterval());
+    Timer1.attachInterrupt(timer_stepmotor);
     Timer1.start();
     _motortimerstate = true;
+    DebugPrintln("BRD006 (started)");
   }
 }
 
@@ -238,6 +240,8 @@ void DriverBoard::movemotor(byte ddir) {
 // GET THE DELAY INTERVAL FOR THE MOTOR TIMER
 //-----------------------------------------------------------------------
 int DriverBoard::get_motortimerinterval() {
+  DebugPrint("StepMode=");
+  DebugPrintln(myfocuser.stepmode);
   int stepdelay;
 
   switch (myfocuser.stepmode) {
@@ -263,6 +267,8 @@ int DriverBoard::get_motortimerinterval() {
       stepdelay = driverboard->get_stepdelay();
       break;
   }
+  DebugPrint("StepDelay=");
+  DebugPrintln(stepdelay);
   return stepdelay;
 }
 

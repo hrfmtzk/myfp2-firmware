@@ -63,7 +63,9 @@ void SendMessage(const char *str) {
   DebugPrint("SER002 ");
   DebugPrintln(str);
   // for serial mode
+  delay(2);
   Serial.print(str);
+  Serial.flush();
 #if defined(BLUETOOTH)
   // for bluetooth
   btSerial.print(str);
